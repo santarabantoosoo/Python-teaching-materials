@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/Lora-VariableFont_wght-CZceb_kH.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/PTSans-Regular-Bam3NpBI.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/PTSans-Bold-C_DwAp7Z.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/FiraMono-Regular-CEsLFVD9.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/FiraMono-Medium-D5MAsWEG.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/FiraMono-Bold-C6PDArdf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/apple-touch-icon.png" />
+    <link rel="manifest" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/manifest.json" />
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        const scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          // Guard against race condition where iframe isn't ready
+          if (!obj.contentWindow?.document?.documentElement) {
+            return;
+          }
+          const element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          const hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          const newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((_entries) => {
+          setHeight();
+        });
+        // Only observe if iframe content is ready
+        if (obj.contentWindow?.document?.body) {
+          resizeObserver.observe(obj.contentWindow.document.body);
+        }
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="{{ version }}" hidden></marimo-version>
+    <marimo-user-config data-config="{{ user_config }}" hidden></marimo-user-config>
+    <marimo-server-token data-token="{{ server_token }}" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>ai challenge if else</title>
+    <script type="module" crossorigin src="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/index-DafnX1Xx.js"></script>
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/rolldown-runtime-B0Z9INg1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/react-CUdNIagt.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/compiler-runtime-BQ9S8nyo.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/useEvent-Dc9HkKI2.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/react-dom-CKsE8sC1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/schemas-BL-NsLlF.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/isObject-BCaOs5rp.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/isSymbol-oX0TOjjx.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/now-Cmx0b_zA.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/debounce-aFmHgJZY.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/isArrayLikeObject-DnwgSs_Z.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/_baseMerge-CQpUq7ep.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/objects-snlMn4yk.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/jsx-runtime-B74pBk57.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/useEventListener-BdZUApHd.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/invariant-Ci2dTZ72.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/config-BxZgoFvi.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/utils-B4K466FK.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/session-DXKMv4Bs.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/Deferred-CrTnjj37.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/config-DpGPGznL.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/clsx-DB0hHKMi.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/cn-ldLVeaqm.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/fullscreen-BmzAqMKq.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/dist-CyYN7zJg.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/menu-items-BBdeXCvU.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/use-restore-focus-B98SEiGc.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/button-BoklZTGL.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/createLucideIcon-rHn2EdoM.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/check-Wea4hZ6R.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/context-BFOBKCJB.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/useNumberFormatter-C4-_TnkF.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/select-BplWpfFo.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/circle-CeQt3rdW.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/toast-KNfsFUiB.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/tooltip-DR2Z2N4w.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/paths-CzfpItSz.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/useLifecycle-DKSBdWUf.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/toDate-BbJ1_N2T.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/database-zap-CrkOvbyN.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/alert-dialog-CeE3i3Qa.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/arrays-BqUx5USx.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/once-Haz_uxEL.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/numbers-DsgsDslU.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/useDebounce-DMbg9X18.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/input-BDakodZ2.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/use-toast-CC89xOwH.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/requests-yTHMxhVa.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/uuid-k9DpjH68.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/write-secret-modal-BiG2tahJ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/plus-gbN72xHe.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/trash-2-BJG-7Qob.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/preload-helper-HclGiUj8.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/dist-BczecT6V.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/dist-BTskHGpb.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/capabilities-Bj3s1hGN.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/cjs-C49f7GXV.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/createReducer-BPvK7C_R.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/dist-Ccyblc8N.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/marked.esm-B_3iMIUq.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/strings-BHZPE0Mc.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/dist-BN-7G8qZ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/badge-DFf033uX.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/dist-CiUBikfn.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/dist-MRn68vX1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/dist-Bviq_Dee.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/dist-DBqBVprh.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/dist-DueXZKz9.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/stex-CJTNBbet.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/useTheme-DcnXlv0_.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/useAsyncData-DucTwMkf.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/purify.es-CYRiAeUx.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/cells-CzugpTQu.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/get-DjNf4SIX.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/copy-RyCOE8jo.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/copy-BhJktFeI.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/copy-icon-DFhUGBjO.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/ErrorBoundary-BeE1cdgM.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/config-B4VJJibu.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/chevron-right-DOPs2jx8.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/dropdown-menu-VuyoeQOD.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/LazyAnyLanguageCodeMirror-B_IYTCX5.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/hat-glasses-DVgK5i5l.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/package-BeYhVWvM.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/errors-D9vyuMar.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/defaultLocale-CNPGWpMu.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/precisionRound-Bq_nmf5u.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/defaultLocale-D5bOh7g6.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/vega-loader.browser-CLRkNgm7.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/tooltip-PLkI_UfK.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/filename-fxG7K_MU.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/micromark-factory-space-D9Dr-k4J.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/chunk-YOKDWASO-CaoEAGJk.js">
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/cells-0PFKL3SH.css">
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.1/dist/assets/index--sT8xf-8.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    
+<script data-marimo="true">
+    Object.defineProperty(window, "__MARIMO_EXPORT_CONTEXT__", {
+        value: Object.freeze({
+            trusted: true,
+            notebookCode: "# /// script\n# requires-python = \"\u003E=3.12\"\n# dependencies = [\"marimo\"]\n# \n# [tool.marimo.export]\n# lock_kind = \"resolved\"\n# ///\n\"\"\"AI Challenge Mini \u2014 marimo app (if/else, no loop).\n\nRun:    uvx marimo run ai_challenge_if_else.py\nEdit:   uvx marimo edit ai_challenge_if_else.py\nExport: uvx marimo export html-wasm ai_challenge_if_else.py -o index.html\nServe:  uv run python -m http.server --directory .  # preview the WASM build\n\nSame single Science question as the Gradio app.py in this folder:\nthe Check button runs an if/else decision and then the game stops.\nThere is deliberately no while loop, so no second question is ever loaded.\n\"\"\"\n\nimport marimo\n\n__generated_with = \"0.25.1\"\napp = marimo.App()\n\nwith app.setup:\n    import marimo as mo\n\n    SUBJECT = \"Science\"\n    QUESTION = \"Which gas do plants take in during photosynthesis?\"\n    OPTIONS = [\"A. Oxygen\", \"B. Nitrogen\", \"C. Carbon dioxide\", \"D. Hydrogen\"]\n    CORRECT_LETTER = \"C\"\n    EXPLANATION = \"Plants take in carbon dioxide and release oxygen during photosynthesis.\"\n\n    MESSAGES = [\n        \"Not quite. Correct answer: C.\",\n        \"Correct! Great job!\",\n    ]\n\n    INTRO = \"Awaiting decision logic. Pick one choice, then press Check.\"\n    FINISHED = \"Game over after 1 question. Reload the page to play again.\"\n\n\n@app.function\ndef check_answer(picked):\n    \"\"\"Run the if/else decision, then stop (no loop to ask again).\"\"\"\n    if picked is None:\n        # Nothing chosen yet: keep the game running, raise nothing.\n        return \"Pick one choice first.\", None\n\n    if picked.startswith(CORRECT_LETTER):\n        message = MESSAGES[1]\n        correct = True\n    else:\n        message = MESSAGES[0]\n        correct = False\n\n    # No while loop here: after this single decision the game stops.\n    return f\"{message} {EXPLANATION}\", correct\n\n\n@app.cell\ndef _():\n    get_result, set_result = mo.state(None, allow_self_loops=True)\n    return get_result, set_result\n\n\n@app.cell\ndef _(get_result, set_result):\n    choice = mo.ui.radio(OPTIONS, label=QUESTION)\n    check_btn = mo.ui.button(\n        label=\"Check\",\n        kind=\"success\",\n        on_click=lambda _: set_result(check_answer(choice.value)),\n    )\n    restart_btn = mo.ui.button(\n        label=\"\ud83d\udd01 Play again (reload)\",\n        kind=\"neutral\",\n        on_click=lambda _: set_result(None),\n    )\n\n    result = get_result()\n    if result is None:\n        message, correct = INTRO, None\n    else:\n        message, correct = result\n\n    parts = [\n        mo.md(\"# \ud83e\uddea AI Challenge Mini\"),\n        mo.md(\"One Science question. Pick one choice, then press Check.\"),\n        mo.md(\"Current step: **if/else** gives the result, then the game stops.\"),\n    ]\n\n    if correct is None:\n        # Still playing: show the controls.\n        parts += [choice, check_btn, mo.md(f\"**Result:** {message}\")]\n    else:\n        # Decided: no while loop, so nothing loads a second question.\n        parts += [\n            mo.callout(\n                f\"{message}\\n\\n\ud83d\udca1 {EXPLANATION}\",\n                kind=\"success\" if correct else \"danger\",\n                title=\"Result\",\n            ),\n            mo.md(f\"\ud83d\uded1 **{FINISHED}**\"),\n            mo.md(\n                \"Missing on purpose: there is no `while` loop, \"\n                \"so the app never asks a second question.\"\n            ),\n            restart_btn,\n        ]\n\n    mo.vstack(parts)\n    return\n\n\n@app.cell\ndef _():\n    spec_logic = \"\"\"choice = input(\"Pick A, B, C or D: \")\n    result = \"Awaiting decision logic.\"\n\n    if choice is not None:\n        if choice.startswith(\"C\"):\n            result = \"Correct! Great job!\"\n        else:\n            result = \"Not quite. Correct answer: C.\"\n\n    # Planned gap: no while loop, so this runs exactly once.\n    print(result)\"\"\"\n    mo.vstack([\n        mo.md(\"---\"),\n        mo.md(\"## \ud83d\udc40 The same logic in plain Python (from app.py)\"),\n        mo.md(f\"```python\\n{spec_logic}\\n```\"),\n    ])\n    return\n\n\nif __name__ == \"__main__\":\n    app.run()\n",
+        }),
+        writable: false,
+        configurable: false,
+    });
+</script>
+<marimo-code hidden="">%23%20%2F%2F%2F%20script%0A%23%20requires-python%20%3D%20%22%3E%3D3.12%22%0A%23%20dependencies%20%3D%20%5B%22marimo%22%5D%0A%23%20%0A%23%20%5Btool.marimo.export%5D%0A%23%20lock_kind%20%3D%20%22resolved%22%0A%23%20%2F%2F%2F%0A%22%22%22AI%20Challenge%20Mini%20%E2%80%94%20marimo%20app%20(if%2Felse%2C%20no%20loop).%0A%0ARun%3A%20%20%20%20uvx%20marimo%20run%20ai_challenge_if_else.py%0AEdit%3A%20%20%20uvx%20marimo%20edit%20ai_challenge_if_else.py%0AExport%3A%20uvx%20marimo%20export%20html-wasm%20ai_challenge_if_else.py%20-o%20index.html%0AServe%3A%20%20uv%20run%20python%20-m%20http.server%20--directory%20.%20%20%23%20preview%20the%20WASM%20build%0A%0ASame%20single%20Science%20question%20as%20the%20Gradio%20app.py%20in%20this%20folder%3A%0Athe%20Check%20button%20runs%20an%20if%2Felse%20decision%20and%20then%20the%20game%20stops.%0AThere%20is%20deliberately%20no%20while%20loop%2C%20so%20no%20second%20question%20is%20ever%20loaded.%0A%22%22%22%0A%0Aimport%20marimo%0A%0A__generated_with%20%3D%20%220.25.1%22%0Aapp%20%3D%20marimo.App()%0A%0Awith%20app.setup%3A%0A%20%20%20%20import%20marimo%20as%20mo%0A%0A%20%20%20%20SUBJECT%20%3D%20%22Science%22%0A%20%20%20%20QUESTION%20%3D%20%22Which%20gas%20do%20plants%20take%20in%20during%20photosynthesis%3F%22%0A%20%20%20%20OPTIONS%20%3D%20%5B%22A.%20Oxygen%22%2C%20%22B.%20Nitrogen%22%2C%20%22C.%20Carbon%20dioxide%22%2C%20%22D.%20Hydrogen%22%5D%0A%20%20%20%20CORRECT_LETTER%20%3D%20%22C%22%0A%20%20%20%20EXPLANATION%20%3D%20%22Plants%20take%20in%20carbon%20dioxide%20and%20release%20oxygen%20during%20photosynthesis.%22%0A%0A%20%20%20%20MESSAGES%20%3D%20%5B%0A%20%20%20%20%20%20%20%20%22Not%20quite.%20Correct%20answer%3A%20C.%22%2C%0A%20%20%20%20%20%20%20%20%22Correct!%20Great%20job!%22%2C%0A%20%20%20%20%5D%0A%0A%20%20%20%20INTRO%20%3D%20%22Awaiting%20decision%20logic.%20Pick%20one%20choice%2C%20then%20press%20Check.%22%0A%20%20%20%20FINISHED%20%3D%20%22Game%20over%20after%201%20question.%20Reload%20the%20page%20to%20play%20again.%22%0A%0A%0A%40app.function%0Adef%20check_answer(picked)%3A%0A%20%20%20%20%22%22%22Run%20the%20if%2Felse%20decision%2C%20then%20stop%20(no%20loop%20to%20ask%20again).%22%22%22%0A%20%20%20%20if%20picked%20is%20None%3A%0A%20%20%20%20%20%20%20%20%23%20Nothing%20chosen%20yet%3A%20keep%20the%20game%20running%2C%20raise%20nothing.%0A%20%20%20%20%20%20%20%20return%20%22Pick%20one%20choice%20first.%22%2C%20None%0A%0A%20%20%20%20if%20picked.startswith(CORRECT_LETTER)%3A%0A%20%20%20%20%20%20%20%20message%20%3D%20MESSAGES%5B1%5D%0A%20%20%20%20%20%20%20%20correct%20%3D%20True%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20message%20%3D%20MESSAGES%5B0%5D%0A%20%20%20%20%20%20%20%20correct%20%3D%20False%0A%0A%20%20%20%20%23%20No%20while%20loop%20here%3A%20after%20this%20single%20decision%20the%20game%20stops.%0A%20%20%20%20return%20f%22%7Bmessage%7D%20%7BEXPLANATION%7D%22%2C%20correct%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20get_result%2C%20set_result%20%3D%20mo.state(None%2C%20allow_self_loops%3DTrue)%0A%20%20%20%20return%20get_result%2C%20set_result%0A%0A%0A%40app.cell%0Adef%20_(get_result%2C%20set_result)%3A%0A%20%20%20%20choice%20%3D%20mo.ui.radio(OPTIONS%2C%20label%3DQUESTION)%0A%20%20%20%20check_btn%20%3D%20mo.ui.button(%0A%20%20%20%20%20%20%20%20label%3D%22Check%22%2C%0A%20%20%20%20%20%20%20%20kind%3D%22success%22%2C%0A%20%20%20%20%20%20%20%20on_click%3Dlambda%20_%3A%20set_result(check_answer(choice.value))%2C%0A%20%20%20%20)%0A%20%20%20%20restart_btn%20%3D%20mo.ui.button(%0A%20%20%20%20%20%20%20%20label%3D%22%F0%9F%94%81%20Play%20again%20(reload)%22%2C%0A%20%20%20%20%20%20%20%20kind%3D%22neutral%22%2C%0A%20%20%20%20%20%20%20%20on_click%3Dlambda%20_%3A%20set_result(None)%2C%0A%20%20%20%20)%0A%0A%20%20%20%20result%20%3D%20get_result()%0A%20%20%20%20if%20result%20is%20None%3A%0A%20%20%20%20%20%20%20%20message%2C%20correct%20%3D%20INTRO%2C%20None%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20message%2C%20correct%20%3D%20result%0A%0A%20%20%20%20parts%20%3D%20%5B%0A%20%20%20%20%20%20%20%20mo.md(%22%23%20%F0%9F%A7%AA%20AI%20Challenge%20Mini%22)%2C%0A%20%20%20%20%20%20%20%20mo.md(%22One%20Science%20question.%20Pick%20one%20choice%2C%20then%20press%20Check.%22)%2C%0A%20%20%20%20%20%20%20%20mo.md(%22Current%20step%3A%20**if%2Felse**%20gives%20the%20result%2C%20then%20the%20game%20stops.%22)%2C%0A%20%20%20%20%5D%0A%0A%20%20%20%20if%20correct%20is%20None%3A%0A%20%20%20%20%20%20%20%20%23%20Still%20playing%3A%20show%20the%20controls.%0A%20%20%20%20%20%20%20%20parts%20%2B%3D%20%5Bchoice%2C%20check_btn%2C%20mo.md(f%22**Result%3A**%20%7Bmessage%7D%22)%5D%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%23%20Decided%3A%20no%20while%20loop%2C%20so%20nothing%20loads%20a%20second%20question.%0A%20%20%20%20%20%20%20%20parts%20%2B%3D%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20mo.callout(%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22%7Bmessage%7D%5Cn%5Cn%F0%9F%92%A1%20%7BEXPLANATION%7D%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20kind%3D%22success%22%20if%20correct%20else%20%22danger%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20title%3D%22Result%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20mo.md(f%22%F0%9F%9B%91%20**%7BFINISHED%7D**%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22Missing%20on%20purpose%3A%20there%20is%20no%20%60while%60%20loop%2C%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22so%20the%20app%20never%20asks%20a%20second%20question.%22%0A%20%20%20%20%20%20%20%20%20%20%20%20)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20restart_btn%2C%0A%20%20%20%20%20%20%20%20%5D%0A%0A%20%20%20%20mo.vstack(parts)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20spec_logic%20%3D%20%22%22%22choice%20%3D%20input(%22Pick%20A%2C%20B%2C%20C%20or%20D%3A%20%22)%0A%20%20%20%20result%20%3D%20%22Awaiting%20decision%20logic.%22%0A%0A%20%20%20%20if%20choice%20is%20not%20None%3A%0A%20%20%20%20%20%20%20%20if%20choice.startswith(%22C%22)%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20result%20%3D%20%22Correct!%20Great%20job!%22%0A%20%20%20%20%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20result%20%3D%20%22Not%20quite.%20Correct%20answer%3A%20C.%22%0A%0A%20%20%20%20%23%20Planned%20gap%3A%20no%20while%20loop%2C%20so%20this%20runs%20exactly%20once.%0A%20%20%20%20print(result)%22%22%22%0A%20%20%20%20mo.vstack(%5B%0A%20%20%20%20%20%20%20%20mo.md(%22---%22)%2C%0A%20%20%20%20%20%20%20%20mo.md(%22%23%23%20%F0%9F%91%80%20The%20same%20logic%20in%20plain%20Python%20(from%20app.py)%22)%2C%0A%20%20%20%20%20%20%20%20mo.md(f%22%60%60%60python%5Cn%7Bspec_logic%7D%5Cn%60%60%60%22)%2C%0A%20%20%20%20%5D)%0A%20%20%20%20return%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <script data-marimo="true">
+      Object.defineProperty(window, "__MARIMO_MOUNT_CONFIG__", {
+        value: Object.freeze({
+            "filename": "notebook.py",
+            "cwd": "",
+            "lspWorkspace": null,
+            "mode": "read",
+            "version": "0.25.1",
+            "serverToken": "unused",
+            "config": {"ai": {"allow_provider_config": true, "custom_providers": {}, "enabled": true, "models": {"custom_models": [], "displayed_models": []}}, "completion": {"activate_on_typing": true, "auto_close_pairs": true, "copilot": false, "signature_hint_on_typing": false}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "below", "code_editor_font_size": 14, "code_lens": true, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": true, "theme": "light"}, "formatting": {"line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "mcp": {"mcpServers": {}, "presets": []}, "package_management": {"manager": "uv"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "default_csv_encoding": "utf-8", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "reactive_tests": true, "show_tracebacks": false, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"browser": "default", "follow_symlink": false}, "snippets": {"custom_paths": [], "include_default_snippets": true}},
+            "configOverrides": {},
+            "appConfig": {"sql_output": "auto", "width": "compact"},
+            "layout": null,
+            "view": {"showAppCode": false},
+            "notebook": {"cells": [{"code": "import marimo as mo\n\nSUBJECT = \"Science\"\nQUESTION = \"Which gas do plants take in during photosynthesis?\"\nOPTIONS = [\"A. Oxygen\", \"B. Nitrogen\", \"C. Carbon dioxide\", \"D. Hydrogen\"]\nCORRECT_LETTER = \"C\"\nEXPLANATION = \"Plants take in carbon dioxide and release oxygen during photosynthesis.\"\n\nMESSAGES = [\n    \"Not quite. Correct answer: C.\",\n    \"Correct! Great job!\",\n]\n\nINTRO = \"Awaiting decision logic. Pick one choice, then press Check.\"\nFINISHED = \"Game over after 1 question. Reload the page to play again.\"", "code_hash": "f73d93a2fc550220303c69750af4fa66", "config": {"column": null, "disabled": false, "expand_output": false, "hide_code": false}, "id": "setup", "name": "setup"}, {"code": "def check_answer(picked):\n    \"\"\"Run the if/else decision, then stop (no loop to ask again).\"\"\"\n    if picked is None:\n        # Nothing chosen yet: keep the game running, raise nothing.\n        return \"Pick one choice first.\", None\n\n    if picked.startswith(CORRECT_LETTER):\n        message = MESSAGES[1]\n        correct = True\n    else:\n        message = MESSAGES[0]\n        correct = False\n\n    # No while loop here: after this single decision the game stops.\n    return f\"{message} {EXPLANATION}\", correct", "code_hash": "667ccf5a0ef6798f09369af5927e3e40", "config": {"column": null, "disabled": false, "expand_output": false, "hide_code": false}, "id": "Hbol", "name": "*check_answer"}, {"code": "get_result, set_result = mo.state(None, allow_self_loops=True)", "code_hash": "4ae78cf8dc4b7aaf85cfe1c1e5de0266", "config": {"column": null, "disabled": false, "expand_output": false, "hide_code": false}, "id": "MJUe", "name": "_"}, {"code": "choice = mo.ui.radio(OPTIONS, label=QUESTION)\ncheck_btn = mo.ui.button(\n    label=\"Check\",\n    kind=\"success\",\n    on_click=lambda _: set_result(check_answer(choice.value)),\n)\nrestart_btn = mo.ui.button(\n    label=\"\ud83d\udd01 Play again (reload)\",\n    kind=\"neutral\",\n    on_click=lambda _: set_result(None),\n)\n\nresult = get_result()\nif result is None:\n    message, correct = INTRO, None\nelse:\n    message, correct = result\n\nparts = [\n    mo.md(\"# \ud83e\uddea AI Challenge Mini\"),\n    mo.md(\"One Science question. Pick one choice, then press Check.\"),\n    mo.md(\"Current step: **if/else** gives the result, then the game stops.\"),\n]\n\nif correct is None:\n    # Still playing: show the controls.\n    parts += [choice, check_btn, mo.md(f\"**Result:** {message}\")]\nelse:\n    # Decided: no while loop, so nothing loads a second question.\n    parts += [\n        mo.callout(\n            f\"{message}\\n\\n\ud83d\udca1 {EXPLANATION}\",\n            kind=\"success\" if correct else \"danger\",\n            title=\"Result\",\n        ),\n        mo.md(f\"\ud83d\uded1 **{FINISHED}**\"),\n        mo.md(\n            \"Missing on purpose: there is no `while` loop, \"\n            \"so the app never asks a second question.\"\n        ),\n        restart_btn,\n    ]\n\nmo.vstack(parts)", "code_hash": "ceb3dfce8c98b70133d542a21aef6467", "config": {"column": null, "disabled": false, "expand_output": false, "hide_code": false}, "id": "vblA", "name": "_"}, {"code": "spec_logic = \"\"\"choice = input(\"Pick A, B, C or D: \")\nresult = \"Awaiting decision logic.\"\n\nif choice is not None:\n    if choice.startswith(\"C\"):\n        result = \"Correct! Great job!\"\n    else:\n        result = \"Not quite. Correct answer: C.\"\n\n# Planned gap: no while loop, so this runs exactly once.\nprint(result)\"\"\"\nmo.vstack([\n    mo.md(\"---\"),\n    mo.md(\"## \ud83d\udc40 The same logic in plain Python (from app.py)\"),\n    mo.md(f\"```python\\n{spec_logic}\\n```\"),\n])", "code_hash": "a0bd285c36050e6ade993a026adb9a55", "config": {"column": null, "disabled": false, "expand_output": false, "hide_code": false}, "id": "bkHC", "name": "_"}], "metadata": {"marimo_version": "0.25.1"}, "version": "1"},
+            "session": {"cells": [{"code_hash": "f73d93a2fc550220303c69750af4fa66", "console": [], "id": "setup", "outputs": [{"data": {"text/plain": ""}, "type": "data"}]}, {"code_hash": "667ccf5a0ef6798f09369af5927e3e40", "console": [], "id": "Hbol", "outputs": [{"data": {"text/plain": ""}, "type": "data"}]}, {"code_hash": "4ae78cf8dc4b7aaf85cfe1c1e5de0266", "console": [], "id": "MJUe", "outputs": [{"data": {"text/plain": ""}, "type": "data"}]}, {"code_hash": "ceb3dfce8c98b70133d542a21aef6467", "console": [], "id": "vblA", "outputs": [{"data": {"text/html": "\u003Cdiv style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'\u003E\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Ch1 id=\"ai-challenge-mini\"\u003E\ud83e\uddea AI Challenge Mini\u003C/h1\u003E\u003C/span\u003E\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Cspan class=\"paragraph\"\u003EOne Science question. Pick one choice, then press Check.\u003C/span\u003E\u003C/span\u003E\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Cspan class=\"paragraph\"\u003ECurrent step: \u003Cstrong\u003Eif/else\u003C/strong\u003E gives the result, then the game stops.\u003C/span\u003E\u003C/span\u003E\u003Cmarimo-ui-element object-id='vblA-0' random-id='d6f419c1-8cf6-e5b2-ddec-87f778900899'\u003E\u003Cmarimo-radio data-initial-value='null' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003eWhich gas do plants take in during photosynthesis?\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-options='[\u0026quot;A. Oxygen\u0026quot;,\u0026quot;B. Nitrogen\u0026quot;,\u0026quot;C. Carbon dioxide\u0026quot;,\u0026quot;D. Hydrogen\u0026quot;]' data-inline='false' data-disabled='false'\u003E\u003C/marimo-radio\u003E\u003C/marimo-ui-element\u003E\u003Cmarimo-ui-element object-id='vblA-1' random-id='11ad97d0-edbd-1f82-c591-0cadbc66af4a'\u003E\u003Cmarimo-button data-initial-value='0' data-label='\u0026quot;\u0026#92;u003cspan class=\u0026#92;\u0026quot;markdown prose dark:prose-invert contents\u0026#92;\u0026quot;\u0026#92;u003e\u0026#92;u003cspan class=\u0026#92;\u0026quot;paragraph\u0026#92;\u0026quot;\u0026#92;u003eCheck\u0026#92;u003c/span\u0026#92;u003e\u0026#92;u003c/span\u0026#92;u003e\u0026quot;' data-kind='\u0026quot;success\u0026quot;' data-disabled='false' data-full-width='false'\u003E\u003C/marimo-button\u003E\u003C/marimo-ui-element\u003E\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Cspan class=\"paragraph\"\u003E\u003Cstrong\u003EResult:\u003C/strong\u003E Awaiting decision logic. Pick one choice, then press Check.\u003C/span\u003E\u003C/span\u003E\u003C/div\u003E"}, "type": "data"}]}, {"code_hash": "a0bd285c36050e6ade993a026adb9a55", "console": [], "id": "bkHC", "outputs": [{"data": {"text/html": "\u003Cdiv style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'\u003E\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Chr /\u003E\u003C/span\u003E\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Ch2 id=\"the-same-logic-in-plain-python-from-apppy\"\u003E\ud83d\udc40 The same logic in plain Python (from app.py)\u003C/h2\u003E\u003C/span\u003E\u003Cspan class=\"markdown prose dark:prose-invert contents\"\u003E\u003Cdiv class=\"language-python codehilite\"\u003E\u003Cpre\u003E\u003Cspan\u003E\u003C/span\u003E\u003Ccode\u003E\u003Cspan class=\"n\"\u003Echoice\u003C/span\u003E \u003Cspan class=\"o\"\u003E=\u003C/span\u003E \u003Cspan class=\"nb\"\u003Einput\u003C/span\u003E\u003Cspan class=\"p\"\u003E(\u003C/span\u003E\u003Cspan class=\"s2\"\u003E\"Pick A, B, C or D: \"\u003C/span\u003E\u003Cspan class=\"p\"\u003E)\u003C/span\u003E\n\u003Cspan class=\"n\"\u003Eresult\u003C/span\u003E \u003Cspan class=\"o\"\u003E=\u003C/span\u003E \u003Cspan class=\"s2\"\u003E\"Awaiting decision logic.\"\u003C/span\u003E\n\n\u003Cspan class=\"k\"\u003Eif\u003C/span\u003E \u003Cspan class=\"n\"\u003Echoice\u003C/span\u003E \u003Cspan class=\"ow\"\u003Eis\u003C/span\u003E \u003Cspan class=\"ow\"\u003Enot\u003C/span\u003E \u003Cspan class=\"kc\"\u003ENone\u003C/span\u003E\u003Cspan class=\"p\"\u003E:\u003C/span\u003E\n    \u003Cspan class=\"k\"\u003Eif\u003C/span\u003E \u003Cspan class=\"n\"\u003Echoice\u003C/span\u003E\u003Cspan class=\"o\"\u003E.\u003C/span\u003E\u003Cspan class=\"n\"\u003Estartswith\u003C/span\u003E\u003Cspan class=\"p\"\u003E(\u003C/span\u003E\u003Cspan class=\"s2\"\u003E\"C\"\u003C/span\u003E\u003Cspan class=\"p\"\u003E):\u003C/span\u003E\n        \u003Cspan class=\"n\"\u003Eresult\u003C/span\u003E \u003Cspan class=\"o\"\u003E=\u003C/span\u003E \u003Cspan class=\"s2\"\u003E\"Correct! Great job!\"\u003C/span\u003E\n    \u003Cspan class=\"k\"\u003Eelse\u003C/span\u003E\u003Cspan class=\"p\"\u003E:\u003C/span\u003E\n        \u003Cspan class=\"n\"\u003Eresult\u003C/span\u003E \u003Cspan class=\"o\"\u003E=\u003C/span\u003E \u003Cspan class=\"s2\"\u003E\"Not quite. Correct answer: C.\"\u003C/span\u003E\n\n\u003Cspan class=\"c1\"\u003E# Planned gap: no while loop, so this runs exactly once.\u003C/span\u003E\n\u003Cspan class=\"nb\"\u003Eprint\u003C/span\u003E\u003Cspan class=\"p\"\u003E(\u003C/span\u003E\u003Cspan class=\"n\"\u003Eresult\u003C/span\u003E\u003Cspan class=\"p\"\u003E)\u003C/span\u003E\n\u003C/code\u003E\u003C/pre\u003E\u003C/div\u003E\u003C/span\u003E\u003C/div\u003E"}, "type": "data"}]}], "metadata": {"marimo_version": "0.25.1", "script_metadata_hash": null}, "version": "1"},
+            "runtimeConfig": null
+        }),
+        writable: false,
+        configurable: false,
+      });
+    </script>
+  </body>
+</html>

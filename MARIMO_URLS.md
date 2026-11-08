@@ -140,6 +140,23 @@ https://raw.githubusercontent.com/santarabantoosoo/Python-teaching-materials/mai
 
 ---
 
+## Incomplete Apps (if/else, no loop)
+
+### AI Challenge Mini — single question
+[![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/santarabantoosoo/Python-teaching-materials/blob/main/incomplete_apps/ai_challenge_if_else.py)
+
+**Raw URL:**
+```
+https://raw.githubusercontent.com/santarabantoosoo/Python-teaching-materials/main/incomplete_apps/ai_challenge_if_else.py
+```
+
+**Deployed (GitHub Pages):**
+```
+https://santarabantoosoo.github.io/Python-teaching-materials/incomplete_apps/
+```
+
+---
+
 ## Marimo UI Widgets Reference
 
 ### UI Widgets Gallery

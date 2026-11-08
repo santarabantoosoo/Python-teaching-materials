@@ -28,6 +28,9 @@ A repo for supplementaries (eg. deployed HTML apps) that can be used in class.
 ### AI Challenge
 - AI challenge [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/santarabantoosoo/Python-teaching-materials/blob/main/ai-challenge/ai_challenge.py)
 
+### Incomplete apps (if/else, no loop)
+- AI Challenge Mini (if/else, single question) [![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/santarabantoosoo/Python-teaching-materials/blob/main/incomplete_apps/ai_challenge_if_else.py)
+
 ### Osama App — Geography Quiz
 - Osama app (deployed): https://santarabantoosoo.github.io/Python-teaching-materials/ai-challenge/4_baneen_projects/osama_project/index.html
 - Notebook: [osama_app.py](ai-challenge/4_baneen_projects/osama_project/osama_app.py) (marimo, 10 geography questions about Egypt in Arabic)
@@ -48,3 +51,4 @@ See [MARIMO_URLS.md](MARIMO_URLS.md) for raw URLs and local run instructions.
 ## Deployed lesson pages
 
 - Lesson 1 — Selection (L4): https://santarabantoosoo.github.io/Python-teaching-materials/l4/lesson1.html (marimo static export)
+- AI Challenge Mini — if/else, no loop: https://santarabantoosoo.github.io/Python-teaching-materials/incomplete_apps/ (marimo static export)
