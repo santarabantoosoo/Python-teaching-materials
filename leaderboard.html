@@ -48,7 +48,7 @@
 </head>
 <body>
   <h1>🏆 Coddy Tech Leaderboard</h1>
-  <p class="sub">Mousa • Albaraa • Osama — 37 lessons</p>
+  <p class="sub">Budzy • Yazeed • Ammar • Hamza — 37 lessons</p>
   <div class="meta" id="meta"></div>
   <div class="awards" id="awards"></div>
   <div class="banner" id="banner">✅ Progress saved!</div>
@@ -63,17 +63,21 @@
     <summary>✏️ Teacher: edit progress</summary>
     <p class="hint">Just enter each student's <b>current lesson number (0–37)</b>, then Save. Gains vs last session are calculated automatically.</p>
     <form id="editForm">
-      <div class="student-block"><h2>👦 Mousa</h2>
+      <div class="student-block"><h2>👦 Budzy</h2>
         <label>Current lesson (0–37)</label>
-        <input type="number" min="0" max="37" id="mousa__lesson" required>
+        <input type="number" min="0" max="37" id="budzy__lesson" required>
       </div>
-      <div class="student-block"><h2>👦 Albaraa</h2>
+      <div class="student-block"><h2>👦 Yazeed</h2>
         <label>Current lesson (0–37)</label>
-        <input type="number" min="0" max="37" id="albaraa__lesson" required>
+        <input type="number" min="0" max="37" id="yazeed__lesson" required>
       </div>
-      <div class="student-block"><h2>👦 Osama</h2>
+      <div class="student-block"><h2>👦 Ammar</h2>
         <label>Current lesson (0–37)</label>
-        <input type="number" min="0" max="37" id="osama__lesson" required>
+        <input type="number" min="0" max="37" id="ammar__lesson" required>
+      </div>
+      <div class="student-block"><h2>👦 Hamza</h2>
+        <label>Current lesson (0–37)</label>
+        <input type="number" min="0" max="37" id="hamza__lesson" required>
       </div>
       <div style="height:12px"></div>
       <button type="submit">💾 Save all</button>
@@ -82,16 +86,16 @@
 
 <script>
 var TOTAL_LESSONS = 37;
-var STORE_KEY = "coddyLeaderboard.v3";
-var STUDENTS = ["mousa", "albaraa", "osama"];
+var STORE_KEY = "coddyLeaderboard.v4";
+var STUDENTS = ["budzy", "yazeed", "ammar", "hamza"];
 
 // Starting values (used only on first ever open in a browser).
 // students = current lesson number per student (0 = not started).
 // last = snapshot of the previous save, used to auto-calculate gains.
 var SEED = {
-  students: { mousa: 3, albaraa: 0, osama: 0 },
+  students: { budzy: 0, yazeed: 0, ammar: 0, hamza: 0 },
   last: null,
-  updated: "2026-10-07 10:10"
+  updated: "2026-12-02 10:00"
 };
 
 function esc(s) {
